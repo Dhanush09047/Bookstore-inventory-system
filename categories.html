@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Categories - Bookstore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header class="topbar">
+        <div class="brand"><div class="logo">BS</div><div><h3>Categories</h3></div></div>
+        <nav class="nav"><a href="/">Dashboard</a><a href="/login.html">Logout</a></nav>
+    </header>
+    <div class="card">
+        <h3>Add Category</h3>
+        <div class="form">
+            <div class="field"><label>Name</label><input id="name"></div>
+            <button onclick="add()">Add</button>
+        </div>
+    </div>
+    <div class="card">
+        <h3>All Categories</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Name</th><th>Action</th></tr></thead>
+                <tbody id="list"></tbody>
+            </table>
+        </div>
+    </div>
+    <footer>© <span id="year"></span> Bookstore Inventory</footer>
+</div>
+<script src="master.js"></script>
+<script>
+const API = '/api/categories';
+async function add(){
+    const name = document.getElementById('name').value;
+    await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name})});
+    document.getElementById('name').value='';
+    fetchList(API,'list',['name']);
+}
+fetchList(API,'list',['name']);
+</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Bookstore Inventory</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+
+<header class="header">
+    <div class="container topbar">
+        <div class="brand">
+            <div class="logo">BS</div>
+            <div>
+                <h3>Bookstore Inventory</h3>
+                <p class="text-muted">Manage books — add, edit, and delete inventory quickly.</p>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <a href="/">Dashboard</a>
+            <a href="/authors.html">Authors</a>
+            <a href="/categories.html">Categories</a>
+            <a href="/publishers.html">Publishers</a>
+            <a href="/suppliers.html">Suppliers</a>
+            <a id="authLink" class="btn-outline" href="/login.html">Login</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="card">
+        <h2>Add Book</h2>
+        <div id="addForm" class="form"></div>
+    </section>
+
+    <section class="card">
+        <h2>Books Inventory</h2>
+        <div class="table-wrap">
+            <table id="booksTable">
+                <thead id="booksHead"></thead>
+                <tbody id="books"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Edit Book</h3>
+        <form id="editForm" class="form"></form>
+        <div class="modal-actions">
+            <button id="saveEdit" class="btn-primary">Save</button>
+            <button id="cancelEdit" class="btn-muted">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    © <span id="year"></span> Bookstore Inventory — built with care
+</footer>
+
+<script src="script.js"></script>
+<script>
+const authLink = document.getElementById('authLink');
+const user = localStorage.getItem('user');
+if (user) {
+    authLink.textContent = 'Logout';
+    authLink.onclick = () => localStorage.removeItem('user');
+}
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
